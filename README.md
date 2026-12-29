@@ -2,11 +2,11 @@
 
 A personal portfolio for the websites, web applications, and connected systems I build. Designed around clear typography, practical work, and a simple browsing experience.
 
-**[Visit the live site →](https://irfaan.vercel.app/)** · [Work](https://irfaan.vercel.app/work) · [Writing](https://irfaan.vercel.app/writings) · [Contact](https://irfaan.vercel.app/contact)
+**[Visit the live site →](https://imirfaan.dev/)** · [Work](https://imirfaan.dev/work) · [Writing](https://imirfaan.dev/writings) · [Contact](https://imirfaan.dev/contact)
 
 ## Preview
 
-<a href="https://irfaan.vercel.app/">
+<a href="https://imirfaan.dev/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/homepage-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="docs/images/homepage-light.png">
@@ -23,7 +23,7 @@ Screenshots of the deployed homepage. The preview follows your light or dark app
 - **Writing:** Markdown posts with tags, read times, featured entries, and draft support.
 - **Appearance controls:** light, dark, and system themes with ten accent choices and saved preferences.
 - **Responsive navigation:** desktop links, mobile popovers, and active section highlighting.
-- **Contact:** a validated project enquiry form with server-side Google Sheets submission.
+- **Contact:** a validated project enquiry form that opens a WhatsApp draft.
 - **Shared design system:** reusable buttons, cards, badges, FAQs, and a custom SVG mark.
 
 ## Stack
@@ -129,9 +129,7 @@ Title, description, and a quoted `YYYY-MM-DD` date are required. Tags, `featured
 
 ### Contact form
 
-Copy `.env.example` to `.env`, set `GOOGLE_SHEET_CONTACT_URL`, and configure the same variable in your hosting environment.
-
-The form validates the visitor’s name, email, project type, and message on the client and server. The server sends a JSON POST to the endpoint configured in `GOOGLE_SHEET_CONTACT_URL`, using the same environment variable as the original integration. Set it in your local `.env` and hosting environment to your deployed Google Apps Script contact endpoint. The URL stays on the server. Without it, the form shows an error and keeps the message so the visitor can retry or email directly.
+The form validates the visitor's name, email, project type, and message in the browser. It opens a WhatsApp draft addressed to the number in `src/content/profile.ts`. The visitor reviews the message and sends it in WhatsApp. No server credentials are required.
 
 ## Project structure
 
@@ -149,7 +147,7 @@ src/
   content/         Profile, projects, home, contact, navigation, and posts
   hooks/           Theme, scrolling, and viewport hooks
   lib/             Contact validation, Markdown parsing, and theme utilities
-  server/          Contact submission and server-only post loading
+  server/          Server-only post loading
   routes/          Route definitions, loaders, and page metadata
   styles.css       Theme tokens and global styles
 public/            Static branding assets and project thumbnails
@@ -158,13 +156,13 @@ docs/images/       README screenshots
 
 ## SEO
 
-`src/lib/seo.ts` holds titles and descriptions for the main pages and builds canonical and social metadata. The canonical origin is `https://irfaan.vercel.app`, configured in `src/content/profile.ts`.
+`src/lib/seo.ts` holds titles and descriptions for the main pages and builds canonical and social metadata. The canonical origin is `https://imirfaan.dev`, configured in `src/content/profile.ts`.
 
 Published posts use their frontmatter for titles, descriptions, and `BlogPosting` structured data. `/sitemap.xml` lists the main pages and published posts, and `public/robots.txt` points to it. Draft posts and removed project detail pages are excluded.
 
 ## Deploy on Vercel
 
-The live site is hosted at **[irfaan.vercel.app](https://irfaan.vercel.app/)**.
+The live site is hosted at **[imirfaan.dev](https://imirfaan.dev/)**.
 
 Import the repository into Vercel, use the repository root, and select the **TanStack Start** framework preset with the default build and output settings. `vercel.json` declares the framework; Nitro generates the server function and routing for deployment.
 

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react"
+import { useRef } from "react"
 import { useForm } from "@tanstack/react-form"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -25,35 +25,27 @@ import {
   SelectItem,
 } from "@/components/ui/select"
 import { contactSchema } from "@/lib/contact-schema"
-import { Icon } from "@/components/shared/icon"
-import { submitContact } from "@/server/contact"
+import { whatsappUrl } from "@/content/profile"
+import { RiWhatsappLine } from "@remixicon/react"
 
 export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null)
-  const [feedback, setFeedback] = useState<{
-    success: boolean
-    message: string
-  } | null>(null)
   const form = useForm({
     defaultValues: { name: "", email: "", subject: "", message: "" },
     validators: {
       onChange: contactSchema,
-      onBlur: contactSchema,
       onSubmit: contactSchema,
     },
-    onSubmit: async ({ value }) => {
-      setFeedback(null)
-      try {
-        const result = await submitContact({ data: value })
-        setFeedback(result)
-        if (result.success) form.reset()
-      } catch {
-        setFeedback({
-          success: false,
-          message:
-            "Your message couldn’t be sent. Please try again or email me directly.",
-        })
-      }
+    onSubmit: ({ value }) => {
+      const { name, email, subject, message } = contactSchema.parse(value)
+      const text = [
+        `Hi Irfaan, I'm ${name}.`,
+        `Project type: ${subject}`,
+        `Email: ${email}`,
+        "",
+        message,
+      ].join("\n")
+      window.location.assign(whatsappUrl + "?text=" + encodeURIComponent(text))
     },
   })
 
@@ -252,18 +244,10 @@ export function ContactForm() {
                 )
               }}
             </form.Field>
-            {feedback && (
-              <p
-                role={feedback.success ? "status" : "alert"}
-                className={
-                  feedback.success
-                    ? "text-sm text-foreground"
-                    : "text-sm text-destructive"
-                }
-              >
-                {feedback.message}
-              </p>
-            )}
+            <FieldDescription>
+              WhatsApp will open with your details filled in. Review the message
+              and tap Send.
+            </FieldDescription>
             <form.Subscribe selector={(state) => state.isSubmitting}>
               {(isSubmitting) => (
                 <Field orientation="horizontal" className="flex-wrap">
@@ -271,16 +255,12 @@ export function ContactForm() {
                     type="button"
                     variant="outline"
                     disabled={isSubmitting}
-                    onClick={() => {
-                      form.reset()
-                      setFeedback(null)
-                    }}
+                    onClick={() => form.reset()}
                   >
                     Reset
                   </Button>
                   <Button type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? "Submitting..." : "Submit"}
-                    <Icon name="arrow" className="size-4" />
+                    <RiWhatsappLine /> Continue to WhatsApp
                   </Button>
                 </Field>
               )}

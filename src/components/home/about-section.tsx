@@ -17,7 +17,7 @@ export function AboutSection() {
         <div>
           <h2
             id="about-heading"
-            className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl"
+            className="text-2xl leading-tight font-bold tracking-tight sm:text-3xl"
           >
             Hi, I’m {PROFILE.name}.
           </h2>

@@ -1,8 +1,9 @@
 import { Availability } from "@/components/shared/availability"
 
+import { RiWhatsappLine } from "@remixicon/react"
 import { EmailLink } from "@/components/shared/email-link"
 import { Link } from "@tanstack/react-router"
-import { PROFILE } from "@/content/profile"
+import { PROFILE, whatsappUrl } from "@/content/profile"
 import {
   FOOTER_DESCRIPTION,
   FOOTER_EXPLORE_LINKS,
@@ -41,6 +42,14 @@ export function SiteFooter() {
               </p>
             </div>
             <EmailLink className="mt-3 flex w-fit max-w-full items-center gap-2 text-sm text-muted-foreground hover:text-foreground" />
+            <a
+              href={whatsappUrl}
+              className="mt-3 flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+            >
+              <RiWhatsappLine className="size-3.5" />
+              <span className="sr-only">WhatsApp</span>
+              {PROFILE.phone}
+            </a>
             <a
               href={FOOTER_SOCIAL_LINKS[0].href}
               aria-label="GitHub"
@@ -93,10 +102,8 @@ export function SiteFooter() {
           <Button
             type="button"
             variant="outline"
-            size="icon"
-            aria-label="Back to top"
-            title="Back to top"
-            className="size-11 rounded-full"
+            size="sm"
+            className="rounded-full px-3 text-xs"
             onClick={() => {
               window.scrollTo({
                 top: 0,
@@ -107,7 +114,8 @@ export function SiteFooter() {
               })
             }}
           >
-            <Icon name="up" aria-hidden="true" className="size-5" />
+            Back to top
+            <Icon name="up" aria-hidden="true" className="size-3.5" />
           </Button>
         </div>
       </div>

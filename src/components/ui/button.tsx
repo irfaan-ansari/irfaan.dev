@@ -3,16 +3,16 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const buttonVariantClasses = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-100 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition duration-200 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "border-primary bg-primary text-primary-foreground shadow-button-primary transition-[transform,translate,scale,background-color,border-color,color,box-shadow] hover:bg-primary/90 hover:shadow-button-primary-hover active:bg-primary/95 active:shadow-button-primary-active motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-98",
+          "border-primary/40 bg-primary/90 text-primary-foreground hover:bg-primary/95 active:bg-primary",
         outline:
-          "border-border-strong bg-background text-foreground shadow-button-outline transition-[transform,translate,scale,background-color,border-color,color,box-shadow] hover:border-foreground/35 hover:bg-muted/40 hover:shadow-button-outline-hover active:bg-muted/40 active:shadow-button-outline-active motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-98",
+          "border-foreground/15 bg-background/45 text-foreground hover:border-foreground/25 hover:bg-background/70 active:bg-muted/70",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "border-foreground/10 bg-secondary/65 text-secondary-foreground hover:bg-secondary/85 aria-expanded:bg-secondary",
         ghost:
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:
@@ -35,16 +35,9 @@ const buttonVariantClasses = cva(
     },
     compoundVariants: [
       {
-        variant: "default",
-        size: ["xs", "sm", "icon-xs", "icon-sm", "icon"],
+        variant: ["default", "outline", "secondary", "destructive"],
         className:
-          "shadow-button-primary-sm hover:shadow-button-primary-sm-hover active:shadow-button-primary-sm-active",
-      },
-      {
-        variant: "outline",
-        size: ["xs", "sm", "icon-xs", "icon-sm", "icon"],
-        className:
-          "shadow-button-outline-sm hover:shadow-button-outline-sm-hover active:shadow-button-outline-sm-active",
+          "bg-linear-to-b from-white/20 via-transparent to-white/5 shadow-md inset-shadow-2xs inset-ring shadow-black/10 inset-shadow-white/50 inset-ring-white/20 backdrop-blur-xl backdrop-saturate-150 hover:shadow-lg hover:shadow-black/15 hover:inset-ring-white/35 active:shadow-sm motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-98",
       },
     ],
     defaultVariants: {

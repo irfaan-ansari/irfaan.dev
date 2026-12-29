@@ -20,7 +20,7 @@ export function WebServices() {
           />
           What I do
         </p>
-        <h2 className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
+        <h2 className="text-2xl leading-tight font-bold tracking-tight sm:text-3xl">
           Websites and tools
           <br />
           for your business.

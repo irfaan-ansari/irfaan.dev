@@ -2,25 +2,25 @@ import { PROFILE } from "@/content/profile"
 
 export const SITE_PAGES = {
   home: {
-    title: "Irfaan — Full Stack Developer",
+    title: "Irfaan | Full Stack Developer in New Delhi",
     description:
       "I build websites, online stores, and custom platforms for customer orders and daily operations. Explore my work and get in touch about your project.",
     path: "/",
   },
   work: {
-    title: "Websites, Online Stores & Platforms — Irfaan",
+    title: "Web Development Portfolio | Irfaan",
     description:
-      "Explore websites, Shopify stores, and ordering and admin platforms I’ve built, alongside design concepts. View the projects and see what I can help you build.",
+      "Explore websites, Shopify stores, ordering systems, and admin dashboards I built for businesses in retail, healthcare, food service, and more.",
     path: "/work",
   },
   writing: {
-    title: "Website & Business Technology Advice — Irfaan",
+    title: "Website & Business Technology Advice | Irfaan",
     description:
       "Practical posts for business owners about improving websites, planning a build, and making everyday work easier with technology.",
     path: "/writings",
   },
   contact: {
-    title: "Discuss Your Website or Platform — Irfaan",
+    title: "Contact Irfaan | Web Development Projects",
     description:
       "Tell me about your website, online store, or custom platform. Share what you need help with, and we can work through the scope and next steps.",
     path: "/contact",
@@ -30,6 +30,8 @@ export const SITE_PAGES = {
 export function absoluteUrl(path: string) {
   return new URL(path, PROFILE.siteUrl).href
 }
+
+export const socialImage = absoluteUrl("/og-image.png?v=6")
 
 export function seoHead({
   title,
@@ -47,6 +49,8 @@ export function seoHead({
     meta: [
       { title },
       { name: "description", content: description },
+      { name: "author", content: PROFILE.name },
+      { name: "robots", content: "max-image-preview:large" },
       { property: "og:type", content: type },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
