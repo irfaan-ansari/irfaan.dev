@@ -9,7 +9,7 @@ export function ProjectsPage() {
         <p className="mb-3 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
           Selected work
         </p>
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
           Explore my work
         </h1>
         <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground">

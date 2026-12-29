@@ -1,3 +1,4 @@
+import { socialImage } from "@/lib/seo"
 import { PROFILE } from "@/content/profile"
 import styles from "../styles.css?url"
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router"
@@ -13,31 +14,28 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#000000" },
-      { title: "Irfaan — Full Stack Developer" },
-      {
-        name: "description",
-        content:
-          "Websites, online stores, and custom platforms built by Irfaan.",
-      },
+      { title: "Page not found | Irfaan" },
+      { name: "robots", content: "noindex" },
       { property: "og:site_name", content: PROFILE.name },
-      { property: "og:image", content: `${PROFILE.siteUrl}/og-image.png?v=5` },
+      { property: "og:image", content: socialImage },
+      { property: "og:image:type", content: "image/png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Irfaan, Full Stack Developer" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: `${PROFILE.siteUrl}/og-image.png?v=5` },
+      { name: "twitter:image", content: socialImage },
       { name: "twitter:image:alt", content: "Irfaan, Full Stack Developer" },
     ],
     links: [
       {
         rel: "icon",
-        href: "/favicon.ico?v=7",
+        href: "/favicon.ico?v=8",
         sizes: "16x16 32x32 48x48 64x64 128x128 256x256",
       },
-      { rel: "icon", href: "/favicon.svg?v=7", type: "image/svg+xml" },
+      { rel: "icon", href: "/logo.svg?v=8", type: "image/svg+xml" },
       {
         rel: "apple-touch-icon",
-        href: "/apple-touch-icon.png?v=7",
+        href: "/apple-touch-icon.png?v=8",
         sizes: "180x180",
       },
       { rel: "manifest", href: "/manifest.json" },

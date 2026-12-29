@@ -28,7 +28,7 @@ export function WritingPage({
             <span>·</span>
             <span>{writing.readingMinutes} min read</span>
           </div>
-          <h1 className="text-4xl leading-tight font-bold tracking-tight text-pretty sm:text-5xl">
+          <h1 className="text-3xl leading-tight font-bold tracking-tight text-pretty sm:text-4xl">
             {writing.title}
           </h1>
           <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">

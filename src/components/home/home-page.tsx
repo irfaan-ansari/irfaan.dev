@@ -35,7 +35,7 @@ export function HomePage() {
         <div className="grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_12rem] md:gap-6">
           <div>
             <Eyebrow>Hello, I’m</Eyebrow>
-            <h1 className="text-5xl font-bold tracking-tight sm:text-6xl">
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
               {PROFILE.name}
             </h1>
             <p className="relative mt-0.5 w-fit pb-3 font-heading text-2xl font-semibold tracking-tight sm:text-3xl">

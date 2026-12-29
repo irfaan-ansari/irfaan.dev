@@ -10,7 +10,7 @@ export function WebOverview() {
         <p className="mb-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
           What I do
         </p>
-        <h2 className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
+        <h2 className="text-2xl leading-tight font-bold tracking-tight sm:text-3xl">
           Anything and
           <br />
           everything web.

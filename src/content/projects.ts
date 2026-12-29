@@ -11,6 +11,40 @@ export interface Project {
 
 export const PROJECTS: readonly Project[] = [
   {
+    id: "imran-hair-studio",
+    website: "https://imranhairstudio.vercel.app/",
+    thumbnail: "/projects/imran-hair-studio.jpg",
+    category: "Beauty",
+    title: "Imran Hair Studio",
+    description:
+      "A salon website with service prices, a bridal gallery and appointment requests via WhatsApp.",
+    technologies: [],
+    details: `## About the project
+
+Imran Hair Studio is a unisex salon in Muzaffarpur. Visitors can browse haircuts, colour treatments and bridal makeup, check estimated prices and explore the studio gallery.
+
+### Booking a visit
+
+Clients can request a date and time through WhatsApp or call the studio directly. The site also lists opening hours and directions to Mithanpura Chowk.`,
+  },
+  {
+    id: "ns-auto-garage",
+    website: "https://nsautogarage.vercel.app/",
+    thumbnail: "/projects/ns-auto-garage.jpg",
+    category: "Automotive",
+    title: "NS Auto Garage",
+    description:
+      "A car repair website where drivers can explore services, compare maintenance packages and request a booking.",
+    technologies: [],
+    details: `## About the project
+
+NS Auto Garage helps drivers plan routine maintenance and find help with specific problems, from oil leaks to a loss of engine power.
+
+### Choosing a service
+
+Drivers can check which brands the garage services and compare minor and major maintenance options. They can book a service or call the team to discuss a problem before scheduling a visit.`,
+  },
+  {
     id: "jimenez-produce",
     website: "https://jimenezproduce.com/",
     thumbnail: "/projects/jimenez-produce.jpg",

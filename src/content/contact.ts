@@ -11,7 +11,8 @@ export const CONTACT_FAQS = [
   },
   {
     question: "How should I get in touch?",
-    answer: "Email me directly to discuss your project and next steps.",
+    answer:
+      "Message me on WhatsApp or email me to discuss your project and next steps.",
   },
   {
     question: "Can we work together beyond the initial project?",

@@ -1,3 +1,5 @@
+import { PROFILE, whatsappUrl } from "@/content/profile"
+import { RiWhatsappLine } from "@remixicon/react"
 import { EmailLink } from "@/components/shared/email-link"
 import { CONTACT_FAQS } from "@/content/contact"
 import { ContactForm } from "@/components/contact/contact-form"
@@ -16,7 +18,7 @@ export function ContactPage() {
         <p className="mb-3 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
           Contact
         </p>
-        <h1 className="max-w-lg text-4xl leading-tight font-bold tracking-tight sm:text-5xl">
+        <h1 className="max-w-lg text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
           Let’s talk about
           <br />
           your project.
@@ -30,13 +32,23 @@ export function ContactPage() {
         <div className="grid items-start gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-10">
           <aside className="min-w-0 space-y-6">
             <div>
-              <h2 className="text-lg font-semibold tracking-tight">Email me</h2>
+              <h2 className="text-lg font-semibold tracking-tight">
+                Get in touch
+              </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 Send me a short description of your project and where you need
                 help. Include a timeline or budget if you have one.
               </p>
             </div>
-            <EmailLink className="inline-flex max-w-full items-center gap-2 text-sm font-medium" />
+            <div className="flex flex-col items-start gap-4 text-sm font-medium">
+              <EmailLink className="inline-flex max-w-full items-center gap-2 text-sm font-medium" />
+              <a
+                href={whatsappUrl}
+                className="inline-flex items-center gap-2 hover:underline"
+              >
+                <RiWhatsappLine className="size-4" /> WhatsApp {PROFILE.phone}
+              </a>
+            </div>
           </aside>
           <ContactForm />
         </div>
